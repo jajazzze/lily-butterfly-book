@@ -16,3 +16,18 @@
 .spread[data-spread-id="ch2-intro"] .center-gutter {
   display: none;
 }
+
+/* Spread 7: full two-page story illustration, preserving the image ratio. */
+.spread[data-spread-id="ch2-concept"] {
+  background: #b5e9df url('./chapter2-spread7.webp') center / contain no-repeat;
+}
+.spread[data-spread-id="ch2-concept"] .book-page {
+  background: transparent;
+  box-shadow: none;
+}
+.spread[data-spread-id="ch2-concept"] .page-inner {
+  opacity: 0;
+}
+.spread[data-spread-id="ch2-concept"] .center-gutter {
+  display: none;
+}
