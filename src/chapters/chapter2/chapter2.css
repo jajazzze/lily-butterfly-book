@@ -43,3 +43,9 @@
  padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
 }
 .chapter2-detective-frame { display: block; width: 100%; height: 100%; border: 0; }
+.chapter2-step-transition { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: #304f4ba8; padding: 6%; }
+.chapter2-step-transition-card { max-width: 490px; text-align: center; border: 3px solid #a5c9b3; border-radius: 25px; padding: 28px; background: #fffdf0; color: #41665a; box-shadow: 0 18px 30px #183b3640; }
+.chapter2-step-transition-card h2 { color: #537ca5; font: normal clamp(24px, 3vw, 39px) Georgia, serif; margin: 8px 0; }
+.chapter2-step-transition-card p { font: clamp(15px, 1.7vw, 21px)/1.5 Georgia, serif; }
+.chapter2-step-transition-card button { cursor: pointer; font: bold clamp(14px, 1.5vw, 18px) Georgia, serif; color: #315d51; background: #d9eecd; border: 2px solid #85b5a1; border-radius: 15px; padding: 13px 18px; }
+.chapter2-step-flower { font-size: 35px; }
