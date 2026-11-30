@@ -48,6 +48,8 @@ function Spread({item,onComplete,isMobile,activeSide}){
 export default function Book({spreads,onComplete}){
  const [index,setIndex]=useState(0),[side,setSide]=useState('left'),[isMobile,setIsMobile]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 680px)').matches);
  const [turn,setTurn]=useState(null),[speaking,setSpeaking]=useState(false);
+ const [jumpValue,setJumpValue]=useState('');
+ const jumpInput=useRef(null);
  const busy=useRef(false),pointer=useRef(null),timer=useRef(null),indexRef=useRef(index),sideRef=useRef(side),mobileRef=useRef(isMobile);
  indexRef.current=index;sideRef.current=side;mobileRef.current=isMobile;
  useEffect(()=>{
@@ -68,8 +70,15 @@ export default function Book({spreads,onComplete}){
    setTurn({delta,from:oldIndex,to:nextIndex});
    timer.current=window.setTimeout(()=>{indexRef.current=nextIndex;sideRef.current=nextSide;setIndex(nextIndex);setSide(nextSide);setTurn(null);busy.current=false;},reduced?90:TURN_MS);
  },[spreads.length,stopSpeech]);
+ const jumpToSpread=e=>{
+  e.preventDefault();
+  const target=Number(jumpValue);
+  if(!Number.isInteger(target)||target<1||target>spreads.length)return;
+  clearTimeout(timer.current);busy.current=false;stopSpeech();setTurn(null);
+  indexRef.current=target-1;sideRef.current='left';setIndex(target-1);setSide('left');setJumpValue('');jumpInput.current?.blur();
+ };
  useEffect(()=>{
-  const onKey=e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||isInteractive(e.target)||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}};
+  const onKey=e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||isInteractive(e.target)||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;if(e.key.toLowerCase()==='g'&&!e.shiftKey&&!e.target?.isContentEditable){e.preventDefault();jumpInput.current?.focus();jumpInput.current?.select();return;}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}};
   document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey);
  },[go]);
  const narration=()=>{
@@ -93,6 +102,11 @@ export default function Book({spreads,onComplete}){
    <button type="button" className="book-corner book-corner-next" aria-label="Turn to next page" onClick={()=>go(1)} disabled={position>=maxPosition-1||!!turn}><span>↷</span></button>
    </div></div>
   <div className="reader-bottom"><span>{active.kind==='cover'?'THE STORY BEGINS':active.kind==='ending'?'THE END':active.chapterLabel}</span><span>{isMobile?'PAGE':'SPREAD'} {position+1} / {maxPosition}</span></div>
+  <form className="spread-jump" onSubmit={jumpToSpread}>
+   <label htmlFor="spread-jump-number">Jump to Spread</label>
+   <input id="spread-jump-number" ref={jumpInput} type="number" min={1} max={spreads.length} step={1} required value={jumpValue} placeholder={String(index+1)} onChange={e=>setJumpValue(e.target.value)} aria-keyshortcuts="G" />
+   <button type="submit">Go</button><span className="spread-jump-range">1–{spreads.length} · Press G</span>
+  </form>
   <p className="navigation-hint">Turn the page by tapping a corner or swiping. Use ← → keys on a keyboard. Games stay where you left them during this reading.</p>
  </section>;
 }
