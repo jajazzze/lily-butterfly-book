@@ -2,9 +2,9 @@
   color: #286fae;
 }
 
-/* Spread 6: preserve the original cover proportions on desktop and mobile. */
+/* Spread 6: fill the entire spread without stretching the cover. */
 .spread[data-spread-id="ch2-intro"] {
-  background: #b5e9df url('./chapter2-cover.webp') center / contain no-repeat;
+  background: #b5e9df url('./chapter2-cover.webp') center / cover no-repeat;
 }
 .spread[data-spread-id="ch2-intro"] .book-page {
   background: transparent;
@@ -17,9 +17,9 @@
   display: none;
 }
 
-/* Spread 7: full two-page story illustration, preserving the image ratio. */
+/* Spread 7: full-bleed two-page story illustration, preserving the image ratio. */
 .spread[data-spread-id="ch2-concept"] {
-  background: #b5e9df url('./chapter2-spread7.webp') center / contain no-repeat;
+  background: #b5e9df url('./chapter2-spread7.webp') center / cover no-repeat;
 }
 .spread[data-spread-id="ch2-concept"] .book-page {
   background: transparent;
@@ -56,7 +56,7 @@
 }
 
 /* Chapter 2 closing story: full two-page illustration. */
-.spread[data-spread-id="ch2-closing-story"] { background: #b5e9df url('./chapter2-spread10.webp') center / contain no-repeat; }
+.spread[data-spread-id="ch2-closing-story"] { background: #b5e9df url('./chapter2-spread10.webp') center / cover no-repeat; }
 .spread[data-spread-id="ch2-closing-story"] .book-page { background: transparent; box-shadow: none; }
 .spread[data-spread-id="ch2-closing-story"] .page-inner { opacity: 0; }
 .spread[data-spread-id="ch2-closing-story"] .center-gutter { display: none; }
