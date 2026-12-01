@@ -5,6 +5,10 @@ import html from './butterfly-detective-step2-step3-v3.html?raw';
 // Stage 1 is the Step 2 answer, stage 3 is the Step 3 writing activity,
 // stage 4 is the classroom-sharing prompt, and stage 2 is the FINAL screen.
 import portrait from './lily-discovery-portrait.webp?inline';
+import nectarPhoto from './clue-nectar.webp?inline';
+import hostPhoto from './clue-host-plants.webp?inline';
+import habitatPhoto from './clue-habitat.webp?inline';
+const detailPhotos = [nectarPhoto, hostPhoto, habitatPhoto];
 const bridge = `<script>
 (() => {
  const page = document.querySelector('main');
@@ -26,6 +30,8 @@ const bridge = `<script>
 </script>`;
 
 const embedded = html
+ .replace('function openCard(i){let c=clues[i];', `function openCard(i){let c=clues[i];const photo=(${JSON.stringify(detailPhotos)})[i];`)
+ .replace('<img class="detail-art" src="${c[0]}" alt="${c[1]} illustration">','<img class="detail-art" src="${photo}" alt="${c[1]}">')
  .replace('</style>', `
   .turn-prompt{right:1%;bottom:1%;pointer-events:none}
   @media(max-width:600px){
