@@ -4,12 +4,18 @@ import html from './butterfly-detective-step2-step3-v3.html?raw';
 // Preserve the standalone game verbatim. Only bridge its final state to the book.
 // Stage 1 is the Step 2 answer, stage 3 is the Step 3 writing activity,
 // stage 4 is the classroom-sharing prompt, and stage 2 is the FINAL screen.
+const portraits = import.meta.glob('./lily-discovery-portrait.webp', {eager:true, query:'?inline', import:'default'});
+const portrait = portraits['./lily-discovery-portrait.webp'];
 const bridge = `<script>
 (() => {
  const page = document.querySelector('main');
  if (!page) return;
  let notified = false;
  const finished = () => {
+  if (${JSON.stringify(portrait || '')} && ['3','4'].includes(page.dataset.stage)) {
+   const img = document.querySelector('#garden img');
+   if (img && img.getAttribute('src') !== ${JSON.stringify(portrait || '')}) img.src = ${JSON.stringify(portrait || '')};
+  }
   if (!notified && page.dataset.stage === '2') {
    notified = true;
    parent.postMessage('butterfly-step2-step3-complete', '*');
@@ -77,6 +83,9 @@ main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:1/2/2/3;align-se
 main[data-stage="3"] .discovery-art{top:clamp(100px,18vh,150px);right:5%;height:18%;width:20%}
 main[data-stage="3"] #discovery{height:clamp(80px,23vh,230px)}
 @media(max-width:600px){main[data-stage="3"],main[data-stage="4"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-area:1/1/2/2;padding-top:80px}main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{top:80px;height:calc(100% - 80px)}main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:2/1/3/2;padding:12px;justify-content:flex-start}main[data-stage="3"] .discovery-art{top:8px}main[data-stage="3"] #discovery{height:70px}}
+
+main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{object-fit:cover;object-position:center;top:0;height:100%;width:100%}
+main[data-stage="3"] #garden,main[data-stage="4"] #garden{padding:0}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
