@@ -64,6 +64,19 @@ main[data-stage="0"] .investigate:disabled{opacity:1;background:rgba(65,103,78,.
 main[data-stage="0"] .investigate{min-height:36px;margin-top:4px}
 main[data-stage="0"] .clue-art{height:clamp(28px,6vh,65px)}
 main[data-stage="1"] #game{background:rgba(255,253,245,.88)}
+
+/* Full-page discovery layout; keep the speech bubble intact. */
+main[data-stage="3"],main[data-stage="4"]{padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+main[data-stage="3"] header,main[data-stage="4"] header{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;z-index:5}
+main[data-stage="3"] .toolbar,main[data-stage="4"] .toolbar{position:absolute;top:clamp(40px,7vh,65px);left:2%;width:96%;z-index:5}
+main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-area:1/1/2/2;position:relative;width:100%;height:100%;margin:0;overflow:hidden;background:#b9e6e5}
+main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0;z-index:1}
+main[data-stage="3"] #garden::before,main[data-stage="4"] #garden::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#9edfeb,#c9e9a9)}
+main[data-stage="3"] #garden small,main[data-stage="4"] #garden small{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;background:#fffdf2d9;padding:4px 12px;border-radius:10px}
+main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:1/2/2/3;align-self:stretch;width:100%;height:100%;max-height:none;margin:0;border-radius:0;border:0;box-shadow:none;padding:clamp(100px,18vh,150px) 5% 5%;justify-content:center;background:linear-gradient(160deg,#e0f7ff,#f5fcdf 55%,#e5f4c8);overflow:auto}
+main[data-stage="3"] .discovery-art{top:clamp(100px,18vh,150px);right:5%;height:18%;width:20%}
+main[data-stage="3"] #discovery{height:clamp(80px,23vh,230px)}
+@media(max-width:600px){main[data-stage="3"],main[data-stage="4"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-area:1/1/2/2;padding-top:80px}main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{top:80px;height:calc(100% - 80px)}main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:2/1/3/2;padding:12px;justify-content:flex-start}main[data-stage="3"] .discovery-art{top:8px}main[data-stage="3"] #discovery{height:70px}}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
