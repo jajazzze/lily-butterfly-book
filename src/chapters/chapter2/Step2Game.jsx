@@ -93,8 +93,14 @@ main[data-stage="4"] #game .science-note p{margin:6px 0 0}
 main[data-stage="4"] #game .science-note + p{font-size:1.18em;font-weight:800!important;line-height:1.4;margin:8px 0 18px;color:#7951a3;text-align:center;flex-shrink:0}
 
 main[data-stage="4"] #game .science-note{margin:clamp(20px,3vh,32px) 0;padding:12px 16px;background:#fff5d9;box-shadow:none}
-main[data-stage="4"] #game .science-note + p{margin:18px 0 22px;animation:shareDiscoveryPop 1.2s ease-in-out 3;transform-origin:center}
-@keyframes shareDiscoveryPop{0%,100%{transform:scale(1);text-shadow:none}50%{transform:scale(1.045);text-shadow:0 0 12px #c6a5ee}}
+main[data-stage="4"] #game .science-note + p{margin:18px 0 22px;transform-origin:center}
+@media(prefers-reduced-motion:reduce){main[data-stage="4"] #game .science-note + p{animation:none}}
+
+main[data-stage="4"] #game .feedback{background:#fffef5;border:2px solid #9bbd91;border-radius:18px;padding:clamp(14px,2.5vh,24px);margin:12px 0 0;box-shadow:0 4px 0 #c9dfb8;min-height:clamp(100px,19vh,170px);flex-shrink:0;text-align:left;overflow-wrap:anywhere}
+main[data-stage="4"] #game .feedback>b{display:block;font-size:1.18em;color:#315d42;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #a8c69b}
+main[data-stage="4"] #student-answer{font-size:1.12em;line-height:1.55;margin:0;color:#294d39;white-space:pre-wrap}
+main[data-stage="4"] #game .science-note + p{color:#287345!important;animation:shareDiscoveryBreath 1.6s ease-in-out 1; text-shadow:none}
+@keyframes shareDiscoveryBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){main[data-stage="4"] #game .science-note + p{animation:none}}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
