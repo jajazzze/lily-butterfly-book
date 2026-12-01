@@ -106,6 +106,16 @@ main[data-stage="4"] #game .science-note + p{color:#287345!important;animation:s
 #mission-popup{width:min(680px,88vw);max-height:85vh;overflow:auto;border:4px solid #b9a8df;border-radius:26px;background:#fffdf2;color:#315d42;padding:28px;text-align:center;box-shadow:0 12px 40px #294d3940}#mission-popup::backdrop{background:#244b4260}#mission-popup h2{background:#e8ddf5;border-radius:20px;padding:14px;margin:0 0 18px}#mission-popup .mission-summary{font-size:1.15em;line-height:1.55;margin:18px 0}#mission-popup button{margin:8px;padding:10px 24px}#mission-popup .mission-turn{font-weight:800;color:#287345;margin-top:16px}
 
 main[data-stage="4"] #mission-turn-guide{position:absolute;right:1%;bottom:1%;z-index:8;pointer-events:none}main[data-stage="4"] #game:has(#mission-turn-guide){padding-bottom:clamp(65px,12vh,110px)}
+
+/* Step 2: title, instruction, progress, then full-bleed garden. */
+main[data-stage="0"]{grid-template-rows:auto auto auto minmax(0,1fr) auto;row-gap:clamp(5px,0.8vh,9px)}
+main[data-stage="0"] header{grid-row:1;grid-column:1/-1;justify-self:center}
+main[data-stage="0"] header p{font-size:clamp(24px,3.8vh,36px)!important;font-weight:800!important}
+main[data-stage="0"]>p{grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;margin:0;max-width:96%;box-sizing:border-box;font-size:clamp(14px,2vh,19px)!important;font-weight:400!important;line-height:1.25;text-align:center;padding:3px 12px;z-index:2}
+main[data-stage="0"]>p *{font-weight:400!important;font-size:inherit!important}
+main[data-stage="0"] .toolbar{grid-row:3;grid-column:1/-1;margin:0}
+main[data-stage="0"] #game{grid-row:5}
+main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:none}
  </style>`)
  .replace('onclick="stage=2;render()">Finish Mission','onclick="showMissionPopup()">Finish Mission')
  .replace('</script>', `</script>${bridge}`+"<script>\nfunction showMissionPopup(){\n let popup=document.getElementById('mission-popup');\n if(!popup){popup=document.createElement('dialog');popup.id='mission-popup';popup.innerHTML='<h2>Great work, Butterfly Detective!</h2><p class=\"mission-summary\">AI can leave out important information. We can use science knowledge to check what is missing!</p><button type=\"button\" id=\"mission-replay\">Play again</button><button type=\"button\" id=\"mission-continue\">Continue →</button>';document.body.append(popup);popup.querySelector('#mission-replay').onclick=()=>{popup.close();resetGame()};popup.querySelector('#mission-continue').onclick=()=>{popup.close();const game=document.getElementById('game');if(!document.getElementById('mission-turn-guide')){const guide=document.createElement('div');guide.id='mission-turn-guide';guide.className='turn-prompt';guide.setAttribute('role','status');guide.innerHTML='Turn the page to start the next task! <span aria-hidden=\"true\">↘</span>';game.append(guide)}parent.postMessage('butterfly-step2-step3-complete','*');};}\n if(popup.open)return;\n popup.showModal();\n\n}\n</script>");
