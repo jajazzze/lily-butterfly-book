@@ -148,16 +148,15 @@ main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:no
  .replace('onclick="stage=2;render()">Finish Mission','onclick="showMissionPopup()">Finish Mission')
  .replace('</script>', `</script>${bridge}`+"<script>\nfunction showMissionPopup(){\n let popup=document.getElementById('mission-popup');\n if(!popup){popup=document.createElement('dialog');popup.id='mission-popup';popup.innerHTML='<h2>Great work, Butterfly Detective!</h2><p class=\"mission-summary\">AI can leave out important information. We can use science knowledge to check what is missing!</p><button type=\"button\" id=\"mission-replay\">Play again</button><button type=\"button\" id=\"mission-continue\">Continue →</button>';document.body.append(popup);popup.querySelector('#mission-replay').onclick=()=>{popup.close();resetGame()};popup.querySelector('#mission-continue').onclick=()=>{popup.close();const game=document.getElementById('game');if(!document.getElementById('mission-turn-guide')){const guide=document.createElement('div');guide.id='mission-turn-guide';guide.className='turn-prompt';guide.setAttribute('role','status');guide.innerHTML='Turn the page to start the next task! <span aria-hidden=\"true\">↘</span>';game.append(guide)}parent.postMessage('butterfly-step2-step3-complete','*');};}\n if(popup.open)return;\n popup.showModal();\n\n}\n</script>");
 
-let introDismissed = false;
 export default function Step2Game({onComplete}) {
  const frame=useRef(null);
  useEffect(()=>{
   const receive=e=>{
-   if(e.source===frame.current?.contentWindow && e.data==='spread9-intro-dismissed'){introDismissed=true;try{sessionStorage.setItem('spread9-intro-dismissed','1')}catch{}}
+
    if(e.source===frame.current?.contentWindow && e.data==='butterfly-step2-step3-complete') onComplete?.('chapter2');
   };
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
  },[onComplete]);
- return <iframe onLoad={()=>{let seen=introDismissed;try{seen=seen||sessionStorage.getItem('spread9-intro-dismissed')==='1'}catch{}if(!seen)frame.current?.contentWindow?.postMessage('spread9-show-intro','*')}} ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
+ return <iframe onLoad={()=>frame.current?.contentWindow?.postMessage('spread9-show-intro','*')} ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
 }
