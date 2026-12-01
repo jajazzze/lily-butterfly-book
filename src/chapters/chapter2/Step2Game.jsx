@@ -102,8 +102,13 @@ main[data-stage="4"] #student-answer{font-size:1.12em;line-height:1.55;margin:0;
 main[data-stage="4"] #game .science-note + p{color:#287345!important;animation:shareDiscoveryBreath 1.6s ease-in-out 1; text-shadow:none}
 @keyframes shareDiscoveryBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){main[data-stage="4"] #game .science-note + p{animation:none}}
+
+#mission-popup{width:min(680px,88vw);max-height:85vh;overflow:auto;border:4px solid #b9a8df;border-radius:26px;background:#fffdf2;color:#315d42;padding:28px;text-align:center;box-shadow:0 12px 40px #294d3940}#mission-popup::backdrop{background:#244b4260}#mission-popup h2{background:#e8ddf5;border-radius:20px;padding:14px;margin:0 0 18px}#mission-popup .mission-summary{font-size:1.15em;line-height:1.55;margin:18px 0}#mission-popup button{margin:8px;padding:10px 24px}#mission-popup .mission-turn{font-weight:800;color:#287345;margin-top:16px}
+
+main[data-stage="4"] #mission-turn-guide{position:absolute;right:1%;bottom:1%;z-index:8;pointer-events:none}main[data-stage="4"] #game:has(#mission-turn-guide){padding-bottom:clamp(65px,12vh,110px)}
  </style>`)
- .replace('</script>', `</script>${bridge}`);
+ .replace('onclick="stage=2;render()">Finish Mission','onclick="showMissionPopup()">Finish Mission')
+ .replace('</script>', `</script>${bridge}`+"<script>\nfunction showMissionPopup(){\n let popup=document.getElementById('mission-popup');\n if(!popup){popup=document.createElement('dialog');popup.id='mission-popup';popup.innerHTML='<h2>Great work, Butterfly Detective!</h2><p class=\"mission-summary\">AI can leave out important information. We can use science knowledge to check what is missing!</p><button type=\"button\" id=\"mission-replay\">Play again</button><button type=\"button\" id=\"mission-continue\">Continue →</button>';document.body.append(popup);popup.querySelector('#mission-replay').onclick=()=>{popup.close();resetGame()};popup.querySelector('#mission-continue').onclick=()=>{popup.close();const game=document.getElementById('game');if(!document.getElementById('mission-turn-guide')){const guide=document.createElement('div');guide.id='mission-turn-guide';guide.className='turn-prompt';guide.setAttribute('role','status');guide.innerHTML='Turn the page to start the next task! <span aria-hidden=\"true\">↘</span>';game.append(guide)}parent.postMessage('butterfly-step2-step3-complete','*');};}\n if(popup.open)return;\n popup.showModal();\n\n}\n</script>");
 
 export default function Step2Game({onComplete}) {
  const frame=useRef(null);
