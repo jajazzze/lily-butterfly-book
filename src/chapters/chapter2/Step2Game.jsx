@@ -110,7 +110,7 @@ main[data-stage="4"] #mission-turn-guide{position:absolute;right:1%;bottom:1%;z-
 /* Step 2: title, instruction, progress, then full-bleed garden. */
 main[data-stage="0"]{grid-template-rows:auto auto auto minmax(0,1fr) auto;row-gap:clamp(8px,1.5vh,16px)}
 main[data-stage="0"] header{grid-row:1;grid-column:1/-1;justify-self:center}
-main[data-stage="0"]>p{grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;margin:0;max-width:96%;box-sizing:border-box;font-size:clamp(20px,3.4vh,32px);font-weight:600;line-height:1.35;text-align:center;padding:8px 18px;z-index:2}
+main[data-stage="0"]>p{grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;margin:0;max-width:96%;box-sizing:border-box;font-size:clamp(24px,4.2vh,40px)!important;font-weight:700!important;line-height:1.35;text-align:center;padding:8px 18px;z-index:2}
 main[data-stage="0"] .toolbar{grid-row:3;grid-column:1/-1;margin:0}
 main[data-stage="0"] #game{grid-row:5}
 main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:none}
