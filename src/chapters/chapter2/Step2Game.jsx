@@ -85,6 +85,12 @@ main[data-stage="3"] #discovery{height:clamp(80px,23vh,230px)}
 
 main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{object-fit:cover;object-position:center;top:0;height:100%;width:100%}
 main[data-stage="3"] #garden,main[data-stage="4"] #garden{padding:0}
+
+/* Classroom sharing: separate the detective tip from the learner's explanation. */
+main[data-stage="4"] #game .science-note{background:#fff5d9;border:0;border-left:5px solid #d7ad59;border-radius:12px;padding:14px 16px;margin:clamp(14px,2.5vh,24px) 0;line-height:1.5;color:#68532e;flex-shrink:0}
+main[data-stage="4"] #game .science-note::before{content:"Detective Tip";display:block;font-size:.85em;font-weight:800;letter-spacing:.03em;margin-bottom:6px;color:#89652b}
+main[data-stage="4"] #game .science-note p{margin:6px 0 0}
+main[data-stage="4"] #game .science-note + p{font-size:1.18em;font-weight:800!important;line-height:1.4;margin:8px 0 18px;color:#7951a3;text-align:center;flex-shrink:0}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
