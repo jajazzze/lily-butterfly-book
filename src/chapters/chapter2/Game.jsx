@@ -22,7 +22,7 @@ function replacePlantPhotos(html) {
   const photo = plantPhotos['./'+name+'.webp'];
   if (photo) html = html.replace(new RegExp('<img src="[^"]+" alt="'+alt+'">'), '<img src="'+photo+'" alt="'+name.replace('-photo','')+' photograph">');
  }
- if (butterflyPhoto) html = html.replace('diagram.innerHTML=i===3?plants:butterfly;', 'diagram.innerHTML=i===3?plants:(i===1||i===2)?`<div class="butterfly-comparison">${butterfly}<img class="butterfly-reference" src="'+butterflyPhoto+'" alt="Real butterfly feeding on a flower"></div>`:butterfly;');
+ if (butterflyPhoto) html = html.replace('diagram.innerHTML=i===3?plants:butterfly;', 'diagram.innerHTML=i===3?plants:(i===1||i===2)?`<div class="butterfly-comparison"><img class="butterfly-reference" src="'+butterflyPhoto+'" alt="Real butterfly feeding on a flower"></div>`:butterfly;');
  return html;
 }
 
