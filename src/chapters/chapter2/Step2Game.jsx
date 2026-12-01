@@ -12,7 +12,7 @@ import milkweedPhoto from './clue-milkweed.webp?inline';
 import parsleyPhoto from './clue-parsley.webp?inline';
 const detailPhotos = [nectarPhoto, hostPhoto, habitatPhoto];
 const bridge = `<script>
-window.addEventListener('message', e=>{if(e.source!==parent || e.data!=='spread9-show-intro' || document.getElementById('spread9-intro'))return;const d=document.createElement('dialog');d.id='spread9-intro';d.setAttribute('aria-labelledby','spread9-intro-title');d.innerHTML='<h2 id="spread9-intro-title">The Mystery Continues!</h2><p>Lily realized that even after <strong>fixing the mistakes</strong> in Pip’s picture, she still <strong>couldn’t be sure</strong> that the garden had everything <strong>butterflies need to survive</strong>.</p><button type="button">Let’s Investigate!</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>parent.postMessage('spread9-intro-dismissed','*'));d.showModal();});
+window.addEventListener('message', e=>{if(e.source!==parent || e.data!=='spread9-show-intro')return;const existing=document.getElementById('spread9-intro');if(existing){if(!existing.open)existing.showModal();return;}const d=document.createElement('dialog');d.id='spread9-intro';d.setAttribute('aria-labelledby','spread9-intro-title');d.innerHTML='<h2 id="spread9-intro-title">The Mystery Continues!</h2><p>Lily realized that even after <strong>fixing the mistakes</strong> in Pip’s picture, she still <strong>couldn’t be sure</strong> that the garden had everything <strong>butterflies need to survive</strong>.</p><button type="button">Let’s Investigate!</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>parent.postMessage('spread9-intro-dismissed','*'));d.showModal();});
 (() => {
  const photos = {milkweed:${JSON.stringify(milkweedPhoto)}, parsley:${JSON.stringify(parsleyPhoto)}};
  let tip, active;
@@ -148,8 +148,9 @@ main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:no
  .replace('onclick="stage=2;render()">Finish Mission','onclick="showMissionPopup()">Finish Mission')
  .replace('</script>', `</script>${bridge}`+"<script>\nfunction showMissionPopup(){\n let popup=document.getElementById('mission-popup');\n if(!popup){popup=document.createElement('dialog');popup.id='mission-popup';popup.innerHTML='<h2>Great work, Butterfly Detective!</h2><p class=\"mission-summary\">AI can leave out important information. We can use science knowledge to check what is missing!</p><button type=\"button\" id=\"mission-replay\">Play again</button><button type=\"button\" id=\"mission-continue\">Continue →</button>';document.body.append(popup);popup.querySelector('#mission-replay').onclick=()=>{popup.close();resetGame()};popup.querySelector('#mission-continue').onclick=()=>{popup.close();const game=document.getElementById('game');if(!document.getElementById('mission-turn-guide')){const guide=document.createElement('div');guide.id='mission-turn-guide';guide.className='turn-prompt';guide.setAttribute('role','status');guide.innerHTML='Turn the page to start the next task! <span aria-hidden=\"true\">↘</span>';game.append(guide)}parent.postMessage('butterfly-step2-step3-complete','*');};}\n if(popup.open)return;\n popup.showModal();\n\n}\n</script>");
 
-export default function Step2Game({onComplete}) {
+export default function Step2Game({onComplete,isActive}) {
  const frame=useRef(null);
+ useEffect(()=>{if(isActive)frame.current?.contentWindow?.postMessage('spread9-show-intro','*');},[isActive]);
  useEffect(()=>{
   const receive=e=>{
 
@@ -158,5 +159,5 @@ export default function Step2Game({onComplete}) {
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
  },[onComplete]);
- return <iframe onLoad={()=>frame.current?.contentWindow?.postMessage('spread9-show-intro','*')} ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
+ return <iframe onLoad={()=>{if(isActive)frame.current?.contentWindow?.postMessage('spread9-show-intro','*')}} ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
 }
