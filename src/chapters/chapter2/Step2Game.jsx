@@ -8,8 +8,18 @@ import portrait from './lily-discovery-portrait.webp?inline';
 import nectarPhoto from './clue-nectar.webp?inline';
 import hostPhoto from './clue-host-plants.webp?inline';
 import habitatPhoto from './clue-habitat.webp?inline';
+import milkweedPhoto from './clue-milkweed.webp?inline';
+import parsleyPhoto from './clue-parsley.webp?inline';
 const detailPhotos = [nectarPhoto, hostPhoto, habitatPhoto];
 const bridge = `<script>
+(() => {
+ const photos = {milkweed:${JSON.stringify(milkweedPhoto)}, parsley:${JSON.stringify(parsleyPhoto)}};
+ let tip, active;
+ function hide(){if(tip)tip.remove();tip=null;active=null;}
+ function show(el){hide();active=el;tip=document.createElement('div');tip.className='plant-photo-tip';tip.setAttribute('role','tooltip');const img=document.createElement('img');img.src=photos[el.dataset.plant];img.alt=el.dataset.plant;tip.append(img);(el.closest('dialog') || document.body).append(tip);const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-h-10)+'px';}
+ function enhance(){document.querySelectorAll('b,strong').forEach(el=>{const word=el.textContent.trim().toLowerCase();if(!photos[word]||el.dataset.plant)return;el.dataset.plant=word;el.tabIndex=0;el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);el.addEventListener('click',()=>show(el));});if(active&&!active.isConnected)hide();}
+ new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});enhance();document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});document.addEventListener('click',e=>{if(!e.target.closest('[data-plant]'))hide()});window.addEventListener('resize',hide);
+})();
 (() => {
  const page = document.querySelector('main');
  if (!page) return;
@@ -33,6 +43,11 @@ const embedded = html
  .replace('function openCard(i){let c=clues[i];', `function openCard(i){let c=clues[i];const photo=(${JSON.stringify(detailPhotos)})[i];`)
  .replace('<img class="detail-art" src="${c[0]}" alt="${c[1]} illustration">','<img class="detail-art" src="${photo}" alt="${c[1]}">')
  .replace('</style>', `
+  [data-plant]{cursor:help;text-decoration:underline dashed #568663;text-underline-offset:4px}
+  .plant-photo-tip{position:fixed;z-index:2147483647;width:min(220px,40vw);padding:7px;background:#fffdf2;border:2px solid #7fa486;border-radius:12px;box-shadow:0 5px 18px #294d3940;pointer-events:none;box-sizing:border-box;animation:plant-tip-in .18s ease-out}
+  .plant-photo-tip img{display:block;width:100%;height:140px;object-fit:cover;border-radius:7px}
+  @keyframes plant-tip-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){.plant-photo-tip{animation:none}}
   .turn-prompt{right:1%;bottom:1%;pointer-events:none}
   @media(max-width:600px){
    main[data-stage="1"],main[data-stage="2"],main[data-stage="3"],main[data-stage="4"]{grid-template-rows:auto auto minmax(0,1fr) auto auto}
