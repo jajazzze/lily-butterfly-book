@@ -4,12 +4,18 @@ import html from './butterfly-detective-step2-step3-v3.html?raw';
 // Preserve the standalone game verbatim. Only bridge its final state to the book.
 // Stage 1 is the Step 2 answer, stage 3 is the Step 3 writing activity,
 // stage 4 is the classroom-sharing prompt, and stage 2 is the FINAL screen.
+const portraits = import.meta.glob('./lily-discovery-portrait.webp', {eager:true, query:'?inline', import:'default'});
+const portrait = portraits['./lily-discovery-portrait.webp'];
 const bridge = `<script>
 (() => {
  const page = document.querySelector('main');
  if (!page) return;
  let notified = false;
  const finished = () => {
+  if (${JSON.stringify(portrait || '')} && ['3','4'].includes(page.dataset.stage)) {
+   const img = document.querySelector('#garden img');
+   if (img && img.getAttribute('src') !== ${JSON.stringify(portrait || '')}) img.src = ${JSON.stringify(portrait || '')};
+  }
   if (!notified && page.dataset.stage === '2') {
    notified = true;
    parent.postMessage('butterfly-step2-step3-complete', '*');
@@ -30,6 +36,56 @@ const embedded = html
    main[data-stage="1"] footer,main[data-stage="2"] footer,main[data-stage="3"] footer,main[data-stage="4"] footer{grid-row:5}
    .turn-prompt{max-width:90%}
   }
+
+html,body{height:100%;width:100%;overflow:hidden}
+main{height:100%;max-height:100%;width:100%;border:0;border-radius:0;padding:10px 2%;gap:8px;grid-template-rows:auto auto minmax(0,1fr) auto;isolation:isolate}
+main header{background:#fffdf2ed;border-radius:16px;padding:5px 14px;z-index:2}
+main header h1,main header small,main footer{display:none}
+main header p{margin:0;font-weight:bold}
+main .toolbar{z-index:2;background:#fffdf2ed;border-radius:14px;padding:6px 12px;max-width:none;gap:8px}
+main[data-stage="0"],main[data-stage="1"]{grid-template-rows:auto auto minmax(0,1fr) auto}
+main[data-stage="0"] #garden,main[data-stage="1"] #garden{position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:-1;display:block}
+main[data-stage="0"] #garden img,main[data-stage="1"] #garden img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0}
+main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{position:absolute;left:12px;top:27%;background:#fffdf2e8;padding:4px 8px;border-radius:8px}
+main[data-stage="0"]>p{grid-row:3;align-self:end;background:#fffdf2ed;border-radius:12px;padding:6px 10px;width:fit-content}
+main[data-stage="0"] #game{grid-row:4;align-self:end;background:#fffdf2ed;padding:10px;border-radius:18px}
+main[data-stage="1"] #game{grid-column:2;grid-row:3/5;align-self:center;max-height:100%;overflow:auto;background:#fffdf5f5;padding:14px;border-radius:18px}
+main[data-stage="0"] .investigate{margin-top:4px}
+main[data-stage="2"],main[data-stage="3"],main[data-stage="4"]{grid-template-rows:auto auto minmax(0,1fr);padding:10px 2%}
+main[data-stage="2"] #garden,main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-column:1;grid-row:3;max-width:none}
+main[data-stage="2"] #garden img,main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{object-fit:contain}
+main[data-stage="2"] #game,main[data-stage="3"] #game,main[data-stage="4"] #game{grid-column:2;grid-row:3;max-height:100%;overflow:auto}
+@media(max-width:600px){main[data-stage="1"] #game{grid-column:1/-1;align-self:end;max-height:100%}main[data-stage="2"],main[data-stage="3"],main[data-stage="4"]{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.4fr)}main[data-stage="2"] #garden,main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-column:1/-1;grid-row:3}main[data-stage="2"] #game,main[data-stage="3"] #game,main[data-stage="4"] #game{grid-column:1/-1;grid-row:4;align-self:stretch}}
+
+/* Anchor artwork to the actual main box, not its padded grid area. */
+main[data-stage="0"] #garden,main[data-stage="1"] #garden{grid-area:auto;position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+main[data-stage="0"] #garden img,main[data-stage="1"] #garden img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transform:scale(1.045)}
+main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{z-index:1}
+main header,main .toolbar,main[data-stage="0"]>p{background:rgba(255,253,242,.82)}
+main[data-stage="0"] #game{background:rgba(255,253,242,.24);padding:6px;gap:5px}
+main[data-stage="0"] .clue{background:rgba(255,253,242,.82)}
+main[data-stage="0"] .clue:hover{background:rgba(255,253,242,.96)}
+main .actions button,main[data-stage="0"] .investigate{background:rgba(65,103,78,.88)}
+main[data-stage="0"] .investigate:disabled{opacity:1;background:rgba(65,103,78,.72)}
+main[data-stage="0"] .investigate{min-height:36px;margin-top:4px}
+main[data-stage="0"] .clue-art{height:clamp(28px,6vh,65px)}
+main[data-stage="1"] #game{background:rgba(255,253,245,.88)}
+
+/* Full-page discovery layout; keep the speech bubble intact. */
+main[data-stage="3"],main[data-stage="4"]{padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+main[data-stage="3"] header,main[data-stage="4"] header{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;z-index:5}
+main[data-stage="3"] .toolbar,main[data-stage="4"] .toolbar{position:absolute;top:clamp(40px,7vh,65px);left:2%;width:96%;z-index:5}
+main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-area:1/1/2/2;position:relative;width:100%;height:100%;margin:0;overflow:hidden;background:#b9e6e5}
+main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0;z-index:1}
+main[data-stage="3"] #garden::before,main[data-stage="4"] #garden::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#9edfeb,#c9e9a9)}
+main[data-stage="3"] #garden small,main[data-stage="4"] #garden small{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;background:#fffdf2d9;padding:4px 12px;border-radius:10px}
+main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:1/2/2/3;align-self:stretch;width:100%;height:100%;max-height:none;margin:0;border-radius:0;border:0;box-shadow:none;padding:clamp(100px,18vh,150px) 5% 5%;justify-content:center;background:linear-gradient(160deg,#e0f7ff,#f5fcdf 55%,#e5f4c8);overflow:auto}
+main[data-stage="3"] .discovery-art{top:clamp(100px,18vh,150px);right:5%;height:18%;width:20%}
+main[data-stage="3"] #discovery{height:clamp(80px,23vh,230px)}
+@media(max-width:600px){main[data-stage="3"],main[data-stage="4"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-area:1/1/2/2;padding-top:80px}main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{top:80px;height:calc(100% - 80px)}main[data-stage="3"] #game,main[data-stage="4"] #game{grid-area:2/1/3/2;padding:12px;justify-content:flex-start}main[data-stage="3"] .discovery-art{top:8px}main[data-stage="3"] #discovery{height:70px}}
+
+main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{object-fit:cover;object-position:center;top:0;height:100%;width:100%}
+main[data-stage="3"] #garden,main[data-stage="4"] #garden{padding:0}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
