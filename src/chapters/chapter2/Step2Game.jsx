@@ -12,6 +12,7 @@ import milkweedPhoto from './clue-milkweed.webp?inline';
 import parsleyPhoto from './clue-parsley.webp?inline';
 const detailPhotos = [nectarPhoto, hostPhoto, habitatPhoto];
 const bridge = `<script>
+window.addEventListener('message', e=>{if(e.source!==parent || e.data!=='spread9-show-intro' || document.getElementById('spread9-intro'))return;const d=document.createElement('dialog');d.id='spread9-intro';d.setAttribute('aria-labelledby','spread9-intro-title');d.innerHTML='<h2 id="spread9-intro-title">The Mystery Continues!</h2><p>Lily realized that even after fixing the mistakes in Pip’s picture, she still couldn’t be sure that the garden had everything butterflies need to survive.</p><p class="intro-turn">It’s your turn now!</p><button type="button">Let’s Investigate!</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>parent.postMessage('spread9-intro-dismissed','*'));d.showModal();});
 (() => {
  const photos = {milkweed:${JSON.stringify(milkweedPhoto)}, parsley:${JSON.stringify(parsleyPhoto)}};
  let tip, active;
@@ -43,6 +44,12 @@ const embedded = html
  .replace('function openCard(i){let c=clues[i];', `function openCard(i){let c=clues[i];const photo=(${JSON.stringify(detailPhotos)})[i];`)
  .replace('<img class="detail-art" src="${c[0]}" alt="${c[1]} illustration">','<img class="detail-art" src="${photo}" alt="${c[1]}">')
  .replace('</style>', `
+  #spread9-intro{width:min(580px,85vw);box-sizing:border-box;max-height:90vh;overflow:auto;background:#fffdf2;color:#315d42;border:3px solid #b9a8df;border-radius:24px;padding:clamp(18px,4vh,32px);text-align:center;box-shadow:0 12px 40px #294d3940}
+  #spread9-intro::backdrop{background:#244b4260}
+  #spread9-intro h2{margin:0 0 16px;font-size:clamp(22px,4vh,32px)}
+  #spread9-intro p{font-size:clamp(16px,2.8vh,22px);line-height:1.55;margin:14px 0}
+  #spread9-intro .intro-turn{font-weight:800;color:#287345}
+  #spread9-intro button{background:#52765d;color:white;border:0;border-radius:24px;padding:10px 24px;font-weight:700;cursor:pointer}
   [data-plant]{cursor:help;text-decoration:underline dashed #568663;text-underline-offset:4px}
   .plant-photo-tip{position:fixed;z-index:2147483647;width:min(220px,40vw);padding:7px;background:#fffdf2;border:2px solid #7fa486;border-radius:12px;box-shadow:0 5px 18px #294d3940;pointer-events:none;box-sizing:border-box;animation:plant-tip-in .18s ease-out}
   .plant-photo-tip img{display:block;width:100%;height:140px;object-fit:cover;border-radius:7px}
@@ -141,14 +148,16 @@ main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:no
  .replace('onclick="stage=2;render()">Finish Mission','onclick="showMissionPopup()">Finish Mission')
  .replace('</script>', `</script>${bridge}`+"<script>\nfunction showMissionPopup(){\n let popup=document.getElementById('mission-popup');\n if(!popup){popup=document.createElement('dialog');popup.id='mission-popup';popup.innerHTML='<h2>Great work, Butterfly Detective!</h2><p class=\"mission-summary\">AI can leave out important information. We can use science knowledge to check what is missing!</p><button type=\"button\" id=\"mission-replay\">Play again</button><button type=\"button\" id=\"mission-continue\">Continue →</button>';document.body.append(popup);popup.querySelector('#mission-replay').onclick=()=>{popup.close();resetGame()};popup.querySelector('#mission-continue').onclick=()=>{popup.close();const game=document.getElementById('game');if(!document.getElementById('mission-turn-guide')){const guide=document.createElement('div');guide.id='mission-turn-guide';guide.className='turn-prompt';guide.setAttribute('role','status');guide.innerHTML='Turn the page to start the next task! <span aria-hidden=\"true\">↘</span>';game.append(guide)}parent.postMessage('butterfly-step2-step3-complete','*');};}\n if(popup.open)return;\n popup.showModal();\n\n}\n</script>");
 
+let introDismissed = false;
 export default function Step2Game({onComplete}) {
  const frame=useRef(null);
  useEffect(()=>{
   const receive=e=>{
+   if(e.source===frame.current?.contentWindow && e.data==='spread9-intro-dismissed'){introDismissed=true;try{sessionStorage.setItem('spread9-intro-dismissed','1')}catch{}}
    if(e.source===frame.current?.contentWindow && e.data==='butterfly-step2-step3-complete') onComplete?.('chapter2');
   };
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
  },[onComplete]);
- return <iframe ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
+ return <iframe onLoad={()=>{let seen=introDismissed;try{seen=seen||sessionStorage.getItem('spread9-intro-dismissed')==='1'}catch{}if(!seen)frame.current?.contentWindow?.postMessage('spread9-show-intro','*')}} ref={frame} className="chapter2-detective-frame" title="Butterfly Detective — Find the Missing Clues and Explain Your Discovery" sandbox="allow-scripts" srcDoc={embedded}/>;
 }
