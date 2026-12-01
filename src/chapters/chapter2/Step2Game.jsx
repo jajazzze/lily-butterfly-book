@@ -48,7 +48,7 @@ const embedded = html
   #spread9-intro::backdrop{background:#244b4260}
   #spread9-intro h2{margin:0 0 16px;font-size:clamp(22px,4vh,32px);font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;font-weight:700}
   #spread9-intro p{font-size:clamp(16px,2.8vh,22px);line-height:1.55;margin:14px 0;font-weight:700}
-  #spread9-intro button{background:#52765d;color:white;border:0;border-radius:24px;padding:10px 24px;font-weight:700;cursor:pointer}
+  #spread9-intro button{background:#8062b3;color:white;border:0;border-radius:24px;padding:10px 24px;font-weight:700;cursor:pointer}
   [data-plant]{cursor:help;text-decoration:underline dashed #568663;text-underline-offset:4px}
   .plant-photo-tip{position:fixed;z-index:2147483647;width:min(220px,40vw);padding:7px;background:#fffdf2;border:2px solid #7fa486;border-radius:12px;box-shadow:0 5px 18px #294d3940;pointer-events:none;box-sizing:border-box;animation:plant-tip-in .18s ease-out}
   .plant-photo-tip img{display:block;width:100%;height:140px;object-fit:cover;border-radius:7px}
