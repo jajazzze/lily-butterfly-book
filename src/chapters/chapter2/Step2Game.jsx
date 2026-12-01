@@ -108,10 +108,11 @@ main[data-stage="4"] #game .science-note + p{color:#287345!important;animation:s
 main[data-stage="4"] #mission-turn-guide{position:absolute;right:1%;bottom:1%;z-index:8;pointer-events:none}main[data-stage="4"] #game:has(#mission-turn-guide){padding-bottom:clamp(65px,12vh,110px)}
 
 /* Step 2: title, instruction, progress, then full-bleed garden. */
-main[data-stage="0"]{grid-template-rows:auto auto auto minmax(0,1fr) auto;row-gap:clamp(8px,1.5vh,16px)}
+main[data-stage="0"]{grid-template-rows:auto auto auto minmax(0,1fr) auto;row-gap:clamp(5px,0.8vh,9px)}
 main[data-stage="0"] header{grid-row:1;grid-column:1/-1;justify-self:center}
 main[data-stage="0"] header p{font-size:clamp(24px,3.8vh,36px)!important;font-weight:800!important}
-main[data-stage="0"]>p{grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;margin:0;max-width:96%;box-sizing:border-box;font-size:clamp(18px,2.7vh,25px)!important;font-weight:400!important;line-height:1.35;text-align:center;padding:8px 18px;z-index:2}
+main[data-stage="0"]>p{grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;margin:0;max-width:96%;box-sizing:border-box;font-size:clamp(14px,2vh,19px)!important;font-weight:400!important;line-height:1.25;text-align:center;padding:3px 12px;z-index:2}
+main[data-stage="0"]>p *{font-weight:400!important;font-size:inherit!important}
 main[data-stage="0"] .toolbar{grid-row:3;grid-column:1/-1;margin:0}
 main[data-stage="0"] #game{grid-row:5}
 main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{display:none}
