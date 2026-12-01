@@ -91,6 +91,11 @@ main[data-stage="4"] #game .science-note{background:#fff5d9;border:0;border-left
 main[data-stage="4"] #game .science-note::before{content:"Detective Tip";display:block;font-size:.85em;font-weight:800;letter-spacing:.03em;margin-bottom:6px;color:#89652b}
 main[data-stage="4"] #game .science-note p{margin:6px 0 0}
 main[data-stage="4"] #game .science-note + p{font-size:1.18em;font-weight:800!important;line-height:1.4;margin:8px 0 18px;color:#7951a3;text-align:center;flex-shrink:0}
+
+main[data-stage="4"] #game .science-note{margin:clamp(20px,3vh,32px) 0;padding:12px 16px;background:#fff5d9;box-shadow:none}
+main[data-stage="4"] #game .science-note + p{margin:18px 0 22px;animation:shareDiscoveryPop 1.2s ease-in-out 3;transform-origin:center}
+@keyframes shareDiscoveryPop{0%,100%{transform:scale(1);text-shadow:none}50%{transform:scale(1.045);text-shadow:0 0 12px #c6a5ee}}
+@media(prefers-reduced-motion:reduce){main[data-stage="4"] #game .science-note + p{animation:none}}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
