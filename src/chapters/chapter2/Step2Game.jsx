@@ -50,6 +50,20 @@ main[data-stage="2"] #garden,main[data-stage="3"] #garden,main[data-stage="4"] #
 main[data-stage="2"] #garden img,main[data-stage="3"] #garden img,main[data-stage="4"] #garden img{object-fit:contain}
 main[data-stage="2"] #game,main[data-stage="3"] #game,main[data-stage="4"] #game{grid-column:2;grid-row:3;max-height:100%;overflow:auto}
 @media(max-width:600px){main[data-stage="1"] #game{grid-column:1/-1;align-self:end;max-height:100%}main[data-stage="2"],main[data-stage="3"],main[data-stage="4"]{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.4fr)}main[data-stage="2"] #garden,main[data-stage="3"] #garden,main[data-stage="4"] #garden{grid-column:1/-1;grid-row:3}main[data-stage="2"] #game,main[data-stage="3"] #game,main[data-stage="4"] #game{grid-column:1/-1;grid-row:4;align-self:stretch}}
+
+/* Anchor artwork to the actual main box, not its padded grid area. */
+main[data-stage="0"] #garden,main[data-stage="1"] #garden{grid-area:auto;position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+main[data-stage="0"] #garden img,main[data-stage="1"] #garden img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transform:scale(1.045)}
+main[data-stage="0"] #garden small,main[data-stage="1"] #garden small{z-index:1}
+main header,main .toolbar,main[data-stage="0"]>p{background:rgba(255,253,242,.82)}
+main[data-stage="0"] #game{background:rgba(255,253,242,.24);padding:6px;gap:5px}
+main[data-stage="0"] .clue{background:rgba(255,253,242,.82)}
+main[data-stage="0"] .clue:hover{background:rgba(255,253,242,.96)}
+main .actions button,main[data-stage="0"] .investigate{background:rgba(65,103,78,.88)}
+main[data-stage="0"] .investigate:disabled{opacity:1;background:rgba(65,103,78,.72)}
+main[data-stage="0"] .investigate{min-height:36px;margin-top:4px}
+main[data-stage="0"] .clue-art{height:clamp(28px,6vh,65px)}
+main[data-stage="1"] #game{background:rgba(255,253,245,.88)}
  </style>`)
  .replace('</script>', `</script>${bridge}`);
 
